@@ -1,3 +1,4 @@
+<?php require_once 'includes/db.php'; ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 
@@ -73,8 +74,7 @@
 
     <style>
         body {
-            background-color: #050505;
-            color: #ffffff;
+            transition: background-color 0.5s ease, color 0.5s ease;
         }
 
         /* Custom Scrollbar */
@@ -215,7 +215,7 @@
 <body class="bg-zinc-50 dark:bg-obsidian text-zinc-900 dark:text-white overflow-x-hidden transition-colors duration-500"
     x-data="{ 
         mobileMenuOpen: false, 
-        isDark: localStorage.getItem('theme') === 'dark',
+        isDark: localStorage.getItem('theme') !== 'light',
         toggleTheme() {
             this.isDark = !this.isDark;
             localStorage.setItem('theme', this.isDark ? 'dark' : 'light');
@@ -226,7 +226,7 @@
             }
         }
     }"
-    x-init="$watch('isDark', val => val ? document.documentElement.classList.add('dark') : document.documentElement.classList.remove('dark')); if(isDark) document.documentElement.classList.add('dark');">
+    x-init="$watch('isDark', val => val ? document.documentElement.classList.add('dark') : document.documentElement.classList.remove('dark')); if(isDark) document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark');">
 
     <!-- Scroll to Top Button -->
     <button x-data="{ showScrollTop: false }" @scroll.window="showScrollTop = (window.pageYOffset > 500)"
@@ -250,7 +250,7 @@
             <!-- Logo -->
             <div class="flex items-center gap-2">
                 <img src="images/logo.png" alt="Logo" class="w-10 h-10 z-50">
-                <a href="#" class="text-2xl text-gold font-extrabold tracking-tighter z-50 relative">
+                <a href="index.html" class="text-2xl text-gold font-extrabold tracking-tighter z-50 relative">
                     CRYSTAL M<span class="text-zinc-600">.</span>M
                 </a>
             </div>
@@ -260,8 +260,8 @@
             <div class="hidden lg:flex items-center space-x-12">
                 <div class="flex space-x-8 text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300"
                     :class="scrolled ? 'text-zinc-600 dark:text-zinc-400' : 'text-white/90'">
-                    <a href="#about" class="hover:text-gold transition-colors duration-300">About Us</a>
-                    <a href="#services" class="hover:text-gold transition-colors duration-300">Services</a>
+                    <a href="index.html#about" class="hover:text-gold transition-colors duration-300">About Us</a>
+                    <a href="index.html#services" class="hover:text-gold transition-colors duration-300">Services</a>
                     <a href="#portfolio" class="hover:text-gold transition-colors duration-300">Portfolio</a>
                 </div>
                 <div class="flex items-center gap-4">
@@ -306,11 +306,11 @@
             x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100 translate-y-0"
             x-transition:leave-end="opacity-0 translate-y-[-100%]"
             class="fixed inset-0 bg-white dark:bg-obsidian z-40 flex flex-col justify-center items-center space-y-8 lg:hidden">
-            <a href="#about" @click="mobileMenuOpen = false"
+            <a href="index.html#about" @click="mobileMenuOpen = false"
                 class="text-3xl font-serif italic text-zinc-400 hover:text-gold transition">About Us</a>
-            <a href="#services" @click="mobileMenuOpen = false"
+            <a href="index.html#services" @click="mobileMenuOpen = false"
                 class="text-3xl font-serif italic text-zinc-400 hover:text-gold transition">Services</a>
-            <a href="#portfolio" @click="mobileMenuOpen = false"
+            <a href="portfolio.html" @click="mobileMenuOpen = false"
                 class="text-3xl font-serif italic text-zinc-400 hover:text-gold transition">Portfolio</a>
 
             <!-- Mobile Theme Toggler -->
@@ -505,143 +505,37 @@
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Service 1 -->
-                <div
-                    class="p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-zinc-200 dark:border-white/5 hover:border-gold/30 transition duration-500 shadow-lg dark:shadow-none group">
+                <?php
+                $stmt = $pdo->query("SELECT * FROM services ORDER BY order_index ASC");
+                $services = $stmt->fetchAll();
+                foreach ($services as $index => $service):
+                    $isMiddle = ($index === 1); // For the translate-y-4 effect on the second item in horizontal grid
+                    $features = explode(',', $service['features']);
+                    ?>
                     <div
-                        class="w-14 h-14 bg-gold/10 dark:bg-white/5 rounded-2xl flex items-center justify-center text-2xl mb-8 group-hover:scale-110 group-hover:text-gold transition-all duration-500">
-                        📸
+                        class="p-8 rounded-3xl bg-white dark:bg-white/[0.03] border <?php echo $isMiddle ? 'border-gold/30 md:-translate-y-4' : 'border-zinc-200 dark:border-white/5 hover:border-gold/30'; ?> transition duration-500 shadow-lg dark:shadow-none group">
+                        <div
+                            class="w-14 h-14 bg-gold/10 dark:bg-white/5 rounded-2xl flex items-center justify-center text-2xl mb-8 group-hover:scale-110 group-hover:text-gold transition-all duration-500">
+                            <?php echo htmlspecialchars($service['icon']); ?>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 font-serif text-zinc-900 dark:text-white">
+                            <?php echo htmlspecialchars($service['title']); ?></h3>
+                        <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mb-8">
+                            <?php echo htmlspecialchars($service['description']); ?></p>
+                        <ul class="text-xs text-zinc-500 dark:text-zinc-500 space-y-2 mb-8 uppercase tracking-widest">
+                            <?php foreach ($features as $feature): ?>
+                                <li>• <?php echo htmlspecialchars(trim($feature)); ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <div
+                            class="flex items-center justify-between pt-6 border-t <?php echo $isMiddle ? 'border-gold/20' : 'border-zinc-200 dark:border-white/5'; ?>">
+                            <span class="text-gold font-bold"><?php echo htmlspecialchars($service['price']); ?></span>
+                            <a href="booking.html"
+                                class="<?php echo $isMiddle ? 'bg-gold-gradient text-black border border-gold/50 shadow-[0_0_15px_rgba(212,175,55,0.3)] transform hover:scale-105' : 'bg-zinc-100 dark:bg-white/5 hover:bg-gold hover:text-black border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white'; ?> px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300">Book
+                                Now</a>
+                        </div>
                     </div>
-                    <h3 class="text-xl font-bold mb-4 font-serif text-zinc-900 dark:text-white">Portraiture</h3>
-                    <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mb-8">High-fidelity studio and
-                        environmental portraits tailored for executives, artists, and families.</p>
-                    <ul class="text-xs text-zinc-500 dark:text-zinc-500 space-y-2 mb-8 uppercase tracking-widest">
-                        <li>• Editorial Styling</li>
-                        <li>• Retouching</li>
-                        <li>• 48h Turnaround</li>
-                    </ul>
-                    <div class="flex items-center justify-between pt-6 border-t border-zinc-200 dark:border-white/5">
-                        <span class="text-gold font-bold">From ₵150</span>
-                        <a href="booking.html"
-                            class="px-6 py-2 bg-zinc-100 dark:bg-white/5 hover:bg-gold hover:text-black border border-zinc-200 dark:border-white/10 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300 text-zinc-900 dark:text-white">Book
-                            Now</a>
-                    </div>
-                </div>
-
-                <!-- Service 2 -->
-                <div
-                    class="p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-gold/30 hover:border-gold/50 transition duration-500 md:-translate-y-4 shadow-lg dark:shadow-none group">
-                    <div
-                        class="w-14 h-14 bg-gold/10 dark:bg-white/5 rounded-2xl flex items-center justify-center text-2xl mb-8 group-hover:scale-110 group-hover:text-gold transition-all duration-500">
-                        🎬
-                    </div>
-                    <h3 class="text-xl font-bold mb-4 font-serif text-zinc-900 dark:text-white">Cinematography</h3>
-                    <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mb-8">Wedding films and
-                        commercial productions shot on cinema-grade cameras with masterful grading.</p>
-                    <ul class="text-xs text-zinc-500 dark:text-zinc-500 space-y-2 mb-8 uppercase tracking-widest">
-                        <li>• 6K/8K Resolution</li>
-                        <li>• Drone Coverage</li>
-                        <li>• Sound Design</li>
-                    </ul>
-                    <div class="flex items-center justify-between pt-6 border-t border-gold/20">
-                        <span class="text-gold font-bold">From ₵1,200</span>
-                        <a href="booking.html"
-                            class="px-6 py-2 bg-gold-gradient text-black border border-gold/50 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300 transform hover:scale-105 shadow-[0_0_15px_rgba(212,175,55,0.3)]">Book
-                            Now</a>
-                    </div>
-                </div>
-
-                <!-- Service 3 -->
-                <div
-                    class="p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-zinc-200 dark:border-white/5 hover:border-gold/30 transition duration-500 shadow-lg dark:shadow-none group">
-                    <div
-                        class="w-14 h-14 bg-gold/10 dark:bg-white/5 rounded-2xl flex items-center justify-center text-2xl mb-8 group-hover:scale-110 group-hover:text-gold transition-all duration-500">
-                        🏢
-                    </div>
-                    <h3 class="text-xl font-bold mb-4 font-serif text-zinc-900 dark:text-white">Corporate</h3>
-                    <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mb-8">Elevate your brand with
-                        professional headshots, event coverage, and promotional documentaries.</p>
-                    <ul class="text-xs text-zinc-500 dark:text-zinc-500 space-y-2 mb-8 uppercase tracking-widest">
-                        <li>• Brand Strategy</li>
-                        <li>• Multi-Cam Setup</li>
-                        <li>• Live Streaming</li>
-                    </ul>
-                    <div class="flex items-center justify-between pt-6 border-t border-zinc-200 dark:border-white/5">
-                        <span class="text-gold font-bold">From ₵500</span>
-                        <a href="booking.html"
-                            class="px-6 py-2 bg-zinc-100 dark:bg-white/5 hover:bg-gold hover:text-black border border-zinc-200 dark:border-white/10 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300 text-zinc-900 dark:text-white">Book
-                            Now</a>
-                    </div>
-                </div>
-
-                <!-- Service 4 -->
-                <div
-                    class="p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-zinc-200 dark:border-white/5 hover:border-gold/30 transition duration-500 shadow-lg dark:shadow-none group">
-                    <div
-                        class="w-14 h-14 bg-gold/10 dark:bg-white/5 rounded-2xl flex items-center justify-center text-2xl mb-8 group-hover:scale-110 group-hover:text-gold transition-all duration-500">
-                        📸
-                    </div>
-                    <h3 class="text-xl font-bold mb-4 font-serif text-zinc-900 dark:text-white">Event Coverage</h3>
-                    <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mb-8">Comprehensive photography
-                        and videography for festivals, concerts, and cultural ceremonies.</p>
-                    <ul class="text-xs text-zinc-500 dark:text-zinc-500 space-y-2 mb-8 uppercase tracking-widest">
-                        <li>• Multiple Angles</li>
-                        <li>• Live Highlights</li>
-                        <li>• Digital Delivery</li>
-                    </ul>
-                    <div class="flex items-center justify-between pt-6 border-t border-zinc-200 dark:border-white/5">
-                        <span class="text-gold font-bold">From ₵800</span>
-                        <a href="booking.html"
-                            class="px-6 py-2 bg-zinc-100 dark:bg-white/5 hover:bg-gold hover:text-black border border-zinc-200 dark:border-white/10 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300 text-zinc-900 dark:text-white">Book
-                            Now</a>
-                    </div>
-                </div>
-
-                <!-- Service 5 -->
-                <div
-                    class="p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-gold/30 hover:border-gold/50 transition duration-500 md:-translate-y-4 shadow-lg dark:shadow-none group">
-                    <div
-                        class="w-14 h-14 bg-gold/10 dark:bg-white/5 rounded-2xl flex items-center justify-center text-2xl mb-8 group-hover:scale-110 group-hover:text-gold transition-all duration-500">
-                        🚁
-                    </div>
-                    <h3 class="text-xl font-bold mb-4 font-serif text-zinc-900 dark:text-white">Aerial & Drone</h3>
-                    <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mb-8">Breathtaking 4K aerial
-                        cinematography and photography for real estate and large-scale events.</p>
-                    <ul class="text-xs text-zinc-500 dark:text-zinc-500 space-y-2 mb-8 uppercase tracking-widest">
-                        <li>• Licensed Pilots</li>
-                        <li>• 4K HDR Video</li>
-                        <li>• Mapping Available</li>
-                    </ul>
-                    <div class="flex items-center justify-between pt-6 border-t border-gold/20">
-                        <span class="text-gold font-bold">From ₵400</span>
-                        <a href="booking.html"
-                            class="px-6 py-2 bg-gold-gradient text-black border border-gold/50 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300 transform hover:scale-105 shadow-[0_0_15px_rgba(212,175,55,0.3)]">Book
-                            Now</a>
-                    </div>
-                </div>
-
-                <!-- Service 6 -->
-                <div
-                    class="p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-zinc-200 dark:border-white/5 hover:border-gold/30 transition duration-500 shadow-lg dark:shadow-none group">
-                    <div
-                        class="w-14 h-14 bg-gold/10 dark:bg-white/5 rounded-2xl flex items-center justify-center text-2xl mb-8 group-hover:scale-110 group-hover:text-gold transition-all duration-500">
-                        🎞️
-                    </div>
-                    <h3 class="text-xl font-bold mb-4 font-serif text-zinc-900 dark:text-white">Commercial Ads</h3>
-                    <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mb-8">High-impact video
-                        advertisements designed to tell your brand story and drive engagement.</p>
-                    <ul class="text-xs text-zinc-500 dark:text-zinc-500 space-y-2 mb-8 uppercase tracking-widest">
-                        <li>• Creative Concept</li>
-                        <li>• Color Grading</li>
-                        <li>• Social Media Edit</li>
-                    </ul>
-                    <div class="flex items-center justify-between pt-6 border-t border-zinc-200 dark:border-white/5">
-                        <span class="text-gold font-bold">From ₵1,500</span>
-                        <a href="booking.html"
-                            class="px-6 py-2 bg-zinc-100 dark:bg-white/5 hover:bg-gold hover:text-black border border-zinc-200 dark:border-white/10 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300 text-zinc-900 dark:text-white">Book
-                            Now</a>
-                    </div>
-                </div>
+                <?php endforeach; ?>
             </div>
         </div>
     </section>
@@ -653,7 +547,7 @@
                 <span class="text-gold font-bold uppercase tracking-widest text-xs">Selected Works</span>
                 <h2 class="text-4xl font-serif mt-4">The Collection</h2>
             </div>
-            <a href="#"
+            <a href="portfolio.html"
                 class="hidden md:block text-zinc-600 dark:text-zinc-400 hover:text-gold dark:hover:text-white transition text-sm uppercase tracking-widest border-b border-transparent hover:border-gold pb-1">View
                 All Projects</a>
         </div>
@@ -701,7 +595,7 @@
             </div>
             <!-- Item 4 -->
             <div class="break-inside-avoid relative group overflow-hidden rounded-2xl cursor-pointer">
-                <img src="images/slides/slide1.jpg" loading="lazy"
+                <img src="images/slides/slide11.jpg" loading="lazy"
                     class="w-full object-cover group-hover:scale-110 transition duration-700" alt="Event Photography">
                 <div
                     class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-8">
