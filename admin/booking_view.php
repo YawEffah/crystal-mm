@@ -69,16 +69,10 @@ if (!$booking) {
     </style>
 </head>
 <body class="min-h-screen">
-    <header class="glass-header sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-5 flex justify-between items-center">
-            <a href="bookings.php" class="flex items-center gap-2 group text-gold">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                </svg>
-                <span class="text-xs font-bold uppercase tracking-widest">Back to Bookings</span>
-            </a>
-        </div>
-    </header>
+    <?php 
+    $current_page = 'bookings';
+    require_once 'includes/header.php'; 
+    ?>
 
     <main class="max-w-4xl mx-auto px-6 lg:px-8 py-10">
         <div class="mb-10 flex justify-between items-end">

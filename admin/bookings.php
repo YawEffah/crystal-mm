@@ -11,6 +11,12 @@ $stmt = $pdo->query("
 ");
 $bookings = $stmt->fetchAll();
 
+// Calculate Stats
+$total_bookings = count($bookings);
+$pending_bookings = count(array_filter($bookings, function($b) { return $b['status'] === 'pending'; }));
+$confirmed_bookings = count(array_filter($bookings, function($b) { return $b['status'] === 'confirmed'; }));
+$cancelled_bookings = count(array_filter($bookings, function($b) { return $b['status'] === 'cancelled'; }));
+
 $success = isset($_GET['success']);
 $deleted = isset($_GET['deleted']);
 ?>
@@ -52,32 +58,57 @@ $deleted = isset($_GET['deleted']);
         .badge-cancelled { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
         .btn-outline { border: 1px solid rgba(212, 175, 55, 0.3); color: #D4AF37; transition: all 0.3s ease; padding: 6px 16px; border-radius: 99px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
         .btn-outline:hover { background: rgba(212, 175, 55, 0.1); border-color: #D4AF37; }
-        .btn-danger { border: 1px solid rgba(239, 68, 68, 0.3); color: #ef4444; transition: all 0.3s ease; padding: 6px 16px; border-radius: 99px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
         .btn-danger:hover { background: rgba(239, 68, 68, 0.1); border-color: #ef4444; }
+
+        /* Stats Cards */
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.4s ease;
+        }
+        .stat-card:hover {
+            border-color: rgba(212, 175, 55, 0.2);
+            background: rgba(212, 175, 55, 0.03);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up { animation: fadeInUp 0.6s ease forwards; }
+        .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+        .stagger-2 { animation-delay: 0.2s; opacity: 0; }
     </style>
 </head>
 <body class="min-h-screen">
-    <!-- Header -->
-    <header class="glass-header sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-5 flex justify-between items-center">
-            <div class="flex items-center gap-4">
-                <a href="index.php" class="flex items-center gap-2 group">
-                    <img src="../images/logo.png" alt="Logo" class="w-8 h-8 group-hover:scale-110 transition-transform">
-                    <span class="text-gold font-extrabold tracking-tighter text-lg">CRYSTAL M.M Admin</span>
-                </a>
-            </div>
-            <nav class="hidden md:flex items-center gap-8">
-                <a href="index.php" class="text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-gold transition">Services</a>
-                <a href="bookings.php" class="text-xs font-bold uppercase tracking-widest text-gold">Bookings</a>
-                <a href="logout.php" class="text-xs font-bold uppercase tracking-widest text-red-500/80 hover:text-red-500 transition">Logout</a>
-            </nav>
-        </div>
-    </header>
+    <?php 
+    $current_page = 'bookings';
+    require_once 'includes/header.php'; 
+    ?>
 
     <main class="max-w-7xl mx-auto px-6 lg:px-8 py-10">
-        <div class="mb-10">
+        <div class="mb-10 animate-fade-in-up">
             <span class="text-gold font-bold uppercase tracking-[0.3em] text-[10px]">Reservations</span>
             <h1 class="text-3xl md:text-4xl font-serif mt-2">Manage <span class="italic text-gold">Bookings</span></h1>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 animate-fade-in-up stagger-1">
+            <div class="stat-card rounded-2xl p-5">
+                <div class="text-2xl font-bold text-gold"><?php echo $total_bookings; ?></div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mt-1">Total Bookings</div>
+            </div>
+            <div class="stat-card rounded-2xl p-5">
+                <div class="text-2xl font-bold text-amber-500"><?php echo $pending_bookings; ?></div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mt-1">Pending</div>
+            </div>
+            <div class="stat-card rounded-2xl p-5">
+                <div class="text-2xl font-bold text-emerald-500"><?php echo $confirmed_bookings; ?></div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mt-1">Confirmed</div>
+            </div>
+            <div class="stat-card rounded-2xl p-5">
+                <div class="text-2xl font-bold text-zinc-400"><?php echo $cancelled_bookings; ?></div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mt-1">Cancelled</div>
+            </div>
         </div>
 
         <?php if ($deleted): ?>
@@ -86,7 +117,7 @@ $deleted = isset($_GET['deleted']);
             </div>
         <?php endif; ?>
 
-        <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="glass-card rounded-2xl overflow-hidden gold-glow animate-fade-in-up stagger-2">
             <div class="overflow-x-auto">
                 <table class="w-full text-left">
                     <thead>

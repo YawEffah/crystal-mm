@@ -259,47 +259,10 @@ $success = isset($_GET['success']);
         <div class="absolute bottom-0 left-0 w-72 h-72 bg-gold/[0.02] rounded-full blur-[100px]"></div>
     </div>
 
-    <!-- Header / Navigation -->
-    <header class="glass-header sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-5 flex justify-between items-center">
-            <div class="flex items-center gap-4">
-                <a href="../index.php" class="flex items-center gap-2 group">
-                    <img src="../images/logo.png" alt="Logo"
-                        class="w-8 h-8 group-hover:scale-110 transition-transform duration-300">
-                    <span class="text-gold font-extrabold tracking-tighter text-lg">CRYSTAL M<span
-                            class="text-zinc-600">.</span>M</span>
-                </a>
-                <div class="hidden sm:block w-px h-6 bg-white/10 mx-2"></div>
-                <span class="hidden sm:block text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">Admin
-                    Panel</span>
-            </div>
-            <div class="flex items-center gap-6">
-                <!-- Navigation Links -->
-                <nav class="hidden md:flex items-center gap-6 mr-6 border-r border-white/10 pr-6">
-                    <a href="index.php" class="text-[10px] font-bold uppercase tracking-widest text-gold">Services</a>
-                    <a href="bookings.php" class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 hover:text-gold transition">Bookings</a>
-                </nav>
-
-                <a href="../index.php"
-                    class="text-zinc-500 hover:text-gold text-xs font-bold uppercase tracking-widest transition-colors duration-300 flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                    <span class="hidden sm:inline">View Site</span>
-                </a>
-                <div class="w-px h-5 bg-white/10"></div>
-                <a href="logout.php"
-                    class="text-zinc-500 hover:text-red-400 text-xs font-bold uppercase tracking-widest transition-colors duration-300 flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                    </svg>
-                    <span class="hidden sm:inline">Logout</span>
-                </a>
-            </div>
-        </div>
-    </header>
+    <?php
+    $current_page = 'services';
+    require_once 'includes/header.php';
+    ?>
 
     <!-- Main Content -->
     <main class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-10">
@@ -309,8 +272,8 @@ $success = isset($_GET['success']);
             <span class="text-gold font-bold uppercase tracking-[0.3em] text-[10px]">Dashboard</span>
             <h1 class="text-3xl md:text-4xl font-serif mt-2">Services <span class="italic text-gold">Management</span>
             </h1>
-            <p class="text-zinc-500 text-sm mt-2 max-w-lg">Manage your service offerings. Add, edit, or remove services
-                that appear on the website.</p>
+            <!-- <p class="text-zinc-500 text-sm mt-2 max-w-lg">Manage your service offerings. Add, edit, or remove services
+                that appear on the website.</p> -->
         </div>
 
         <!-- Stats Row -->
