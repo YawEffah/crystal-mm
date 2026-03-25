@@ -392,7 +392,7 @@
 
             <div class="flex flex-col md:flex-row gap-6 justify-center items-center opacity-0 translate-y-4 transition-all duration-1000 delay-700 ease-out"
                 :class="loaded ? 'opacity-100 translate-y-0' : ''">
-                <a href="booking.html"
+                <a href="booking.php"
                     class="px-10 py-4 bg-gold-gradient text-black font-bold uppercase tracking-wider rounded-full shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-gold/50 hover:scale-105 transition-all duration-300">
                     Start Your Story
                 </a>
@@ -530,7 +530,7 @@
                         <div
                             class="flex items-center justify-between pt-6 border-t <?php echo $isMiddle ? 'border-gold/20' : 'border-zinc-200 dark:border-white/5'; ?>">
                             <span class="text-gold font-bold"><?php echo htmlspecialchars($service['price']); ?></span>
-                            <a href="booking.html"
+                            <a href="booking.php"
                                 class="<?php echo $isMiddle ? 'bg-gold-gradient text-black border border-gold/50 shadow-[0_0_15px_rgba(212,175,55,0.3)] transform hover:scale-105' : 'bg-zinc-100 dark:bg-white/5 hover:bg-gold hover:text-black border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white'; ?> px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300">Book
                                 Now</a>
                         </div>

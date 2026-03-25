@@ -273,7 +273,13 @@ $success = isset($_GET['success']);
                 <span class="hidden sm:block text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">Admin
                     Panel</span>
             </div>
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-6">
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex items-center gap-6 mr-6 border-r border-white/10 pr-6">
+                    <a href="index.php" class="text-[10px] font-bold uppercase tracking-widest text-gold">Services</a>
+                    <a href="bookings.php" class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 hover:text-gold transition">Bookings</a>
+                </nav>
+
                 <a href="../index.php"
                     class="text-zinc-500 hover:text-gold text-xs font-bold uppercase tracking-widest transition-colors duration-300 flex items-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
