@@ -578,20 +578,24 @@
                     <a href="portfolio.html" class="hover:text-gold transition-colors duration-300">Portfolio</a>
                 </div>
                 <div class="flex items-center gap-4">
-                    <button @click="toggleTheme()"
-                        class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                    <button @click="toggleTheme()" 
+                        class="relative flex items-center w-14 h-7 rounded-full p-1 transition-colors duration-300 focus:outline-none border shadow-inner"
+                        :class="isDark ? 'bg-white/10 border-white/20' : 'bg-black/5 border-black/10'"
+                        aria-label="Toggle Dark Mode">
                         <!-- Sun -->
-                        <svg x-show="!isDark" class="w-5 h-5 text-amber-500" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        <svg class="absolute left-1.5 w-4 h-4 text-amber-500 transition-opacity duration-300" 
+                             :class="isDark ? 'opacity-100' : 'opacity-0'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                         </svg>
                         <!-- Moon -->
-                        <svg x-show="isDark" class="w-5 h-5 text-gold" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        <svg class="absolute right-1.5 w-4 h-4 text-gold transition-opacity duration-300"
+                             :class="isDark ? 'opacity-0' : 'opacity-100'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                         </svg>
+                        <!-- Thumb -->
+                        <span class="relative w-5 h-5 rounded-full shadow-md transform transition-transform duration-300 flex items-center justify-center"
+                              :class="isDark ? 'translate-x-[28px] bg-gold' : 'translate-x-0 bg-white'">
+                        </span>
                     </button>
                     <a href="contact.html"
                         class="px-6 py-2 border border-gold/30 rounded-full text-[11px] font-bold uppercase tracking-widest text-gold hover:bg-gold hover:text-black transition-all duration-300 transform hover:scale-105">
@@ -627,22 +631,29 @@
                 class="text-3xl font-serif italic text-zinc-400 hover:text-gold transition">Portfolio</a>
 
             <!-- Mobile Theme Toggler -->
-            <button @click="toggleTheme()"
-                class="p-3 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex items-center gap-3">
+            <div class="flex items-center gap-4">
                 <span class="text-zinc-600 dark:text-zinc-400 font-bold uppercase tracking-widest text-xs"
                     x-text="isDark ? 'Light Mode' : 'Dark Mode'"></span>
-                <!-- Sun -->
-                <svg x-show="!isDark" class="w-6 h-6 text-amber-500" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-                <!-- Moon -->
-                <svg x-show="isDark" class="w-6 h-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                </svg>
-            </button>
+                <button @click="toggleTheme()" 
+                    class="relative flex items-center w-14 h-7 rounded-full p-1 transition-colors duration-300 focus:outline-none border shadow-inner"
+                    :class="isDark ? 'bg-white/10 border-white/20' : 'bg-black/5 border-black/10'"
+                    aria-label="Toggle Dark Mode">
+                    <!-- Sun -->
+                    <svg class="absolute left-1.5 w-4 h-4 text-amber-500 transition-opacity duration-300" 
+                         :class="isDark ? 'opacity-100' : 'opacity-0'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <!-- Moon -->
+                    <svg class="absolute right-1.5 w-4 h-4 text-gold transition-opacity duration-300"
+                         :class="isDark ? 'opacity-0' : 'opacity-100'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                    <!-- Thumb -->
+                    <span class="relative w-5 h-5 rounded-full shadow-md transform transition-transform duration-300 flex items-center justify-center"
+                          :class="isDark ? 'translate-x-[28px] bg-gold' : 'translate-x-0 bg-white'">
+                    </span>
+                </button>
+            </div>
             <a href="contact.html"
                 class="mt-8 px-10 py-4 bg-gold text-black rounded-full font-bold uppercase tracking-widest text-sm">Get
                 in Touch</a>

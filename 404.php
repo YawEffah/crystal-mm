@@ -32,15 +32,20 @@
 
     <style>
         body {
-            background: #050505;
-            color: #fff;
             overflow: hidden;
         }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        }
+        
+        .dark .glass-card {
+            background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: none;
         }
 
         .btn-gold {
@@ -88,7 +93,43 @@
         }
     </style>
 </head>
-<body class="font-sans min-h-screen flex items-center justify-center p-6">
+<body class="bg-zinc-50 dark:bg-obsidian text-zinc-900 dark:text-white font-sans min-h-screen flex items-center justify-center p-6 transition-colors duration-500"
+    x-data="{ 
+        isDark: localStorage.getItem('theme') !== 'light',
+        toggleTheme() {
+            this.isDark = !this.isDark;
+            localStorage.setItem('theme', this.isDark ? 'dark' : 'light');
+            if (this.isDark) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+    }"
+    x-init="$watch('isDark', val => val ? document.documentElement.classList.add('dark') : document.documentElement.classList.remove('dark')); if(isDark) document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark');">
+
+    <!-- Theme Switch Toggle -->
+    <div class="fixed top-6 right-6 z-50">
+        <button @click="toggleTheme()" 
+            class="relative flex items-center w-14 h-7 rounded-full p-1 transition-colors duration-300 focus:outline-none border shadow-inner"
+            :class="isDark ? 'bg-white/10 border-white/20' : 'bg-black/5 border-black/10'"
+            aria-label="Toggle Dark Mode">
+            <!-- Sun -->
+            <svg class="absolute left-1.5 w-4 h-4 text-amber-500 transition-opacity duration-300" 
+                 :class="isDark ? 'opacity-100' : 'opacity-0'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon -->
+            <svg class="absolute right-1.5 w-4 h-4 text-gold transition-opacity duration-300"
+                 :class="isDark ? 'opacity-0' : 'opacity-100'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <!-- Thumb -->
+            <span class="relative w-5 h-5 rounded-full shadow-md transform transition-transform duration-300 flex items-center justify-center"
+                  :class="isDark ? 'translate-x-[28px] bg-gold' : 'translate-x-0 bg-white'">
+            </span>
+        </button>
+    </div>
 
     <!-- Ambient Background -->
     <div class="fixed inset-0 pointer-events-none">
@@ -112,7 +153,7 @@
 
         <!-- 404 Text -->
         <div class="relative mb-8 animate-fade-in-up" style="animation-delay: 0.2s; opacity: 0;">
-            <h1 class="text-[12rem] md:text-[18rem] font-serif font-extrabold leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white/10 to-transparent select-none">
+            <h1 class="text-[12rem] md:text-[18rem] font-serif font-extrabold leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-black/5 dark:from-white/10 to-transparent select-none transition-colors duration-500">
                 404
             </h1>
             <div class="absolute inset-0 flex items-center justify-center pt-8">
@@ -124,7 +165,7 @@
         <div class="glass-card rounded-3xl gold-glow overflow-hidden p-8 md:p-12 animate-fade-in-up" style="animation-delay: 0.4s; opacity: 0;">
             <div class="h-px shimmer-line mb-8"></div>
             
-            <p class="text-zinc-400 text-lg md:text-xl font-light leading-relaxed mb-10 max-w-md mx-auto">
+            <p class="text-zinc-600 dark:text-zinc-400 text-lg md:text-xl font-light leading-relaxed mb-10 max-w-md mx-auto">
                 The frame you're looking for doesn't exist. Let's redirect your focus back to where the legacy continues.
             </p>
 

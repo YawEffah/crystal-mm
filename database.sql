@@ -41,6 +41,8 @@ CREATE TABLE IF NOT EXISTS bookings (
     booking_time TIME NOT NULL,
     message TEXT,
     status ENUM('pending', 'confirmed', 'cancelled') DEFAULT 'pending',
+    payment_reference VARCHAR(100) NULL,
+    amount_paid DECIMAL(10, 2) DEFAULT 0.00,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE
 );
