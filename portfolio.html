@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Crystal M.M Portfolio — Browse our cinematic photography and videography work across weddings, portraits, events, and commercial projects.">
+    <title>Portfolio | Crystal M.M Premium Multimedia Studio</title>
+
+    <link rel="icon" type="image/png" sizes="32x32"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📸</text></svg>">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://unpkg.com/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#050505',
+                        gold: '#D4AF37',
+                        'gold-light': '#F2D06B',
+                        'gold-dark': '#997B1E',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #D4AF37 0%, #F2D06B 50%, #D4AF37 100%)',
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.6s ease forwards',
+                        'fade-in': 'fadeIn 0.4s ease forwards',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .dark ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d1d1d1;
+            border-radius: 3px;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #222;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .dark .glass-nav {
+            background: rgba(5, 5, 5, 0.75);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F2D06B 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Sidebar */
+        .sidebar-track {
+            background: rgba(0, 0, 0, 0.02);
+            border-right: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .dark .sidebar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .filter-chip {
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #71717a;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .dark .filter-chip {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .filter-chip:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            color: #D4AF37;
+            background: rgba(212, 175, 55, 0.04);
+        }
+
+        .filter-chip.active {
+            border-color: #D4AF37;
+            color: #D4AF37;
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .filter-chip .chip-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            flex-shrink: 0;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .filter-chip.active .chip-dot {
+            opacity: 1;
+        }
+
+        .year-btn {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            color: #52525b;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dark .year-btn {
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .year-btn:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            color: #D4AF37;
+        }
+
+        .year-btn.active {
+            border-color: #D4AF37;
+            color: #D4AF37;
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        /* Portfolio grid items */
+        .portfolio-item {
+            break-inside: avoid;
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.07);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 28px;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .overlay-tag {
+            transform: translateY(12px);
+            transition: transform 0.4s ease;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #D4AF37;
+            margin-bottom: 6px;
+        }
+
+        .overlay-title {
+            transform: translateY(12px);
+            transition: transform 0.4s ease 0.06s;
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .overlay-meta {
+            transform: translateY(12px);
+            transition: transform 0.4s ease 0.12s;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 6px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .portfolio-item:hover .overlay-tag,
+        .portfolio-item:hover .overlay-title,
+        .portfolio-item:hover .overlay-meta {
+            transform: translateY(0);
+        }
+
+        /* Expand button */
+        .expand-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+            color: #D4AF37;
+        }
+
+        .portfolio-item:hover .expand-btn {
+            opacity: 1;
+        }
+
+        .expand-btn:hover {
+            background: #D4AF37;
+            color: black;
+        }
+
+        /* Lightbox */
+        .lightbox-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.96);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            backdrop-filter: blur(8px);
+        }
+
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        /* Mobile sidebar drawer */
+        .mobile-filter-drawer {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+        }
+
+        .mobile-filter-panel {
+            width: 320px;
+            max-width: 85vw;
+            background: #ffffff;
+            border-right: 1px solid rgba(0, 0, 0, 0.06);
+            height: 100%;
+            overflow-y: auto;
+            padding: 32px 24px;
+        }
+
+        .dark .mobile-filter-panel {
+            background: #0a0a0a;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .item-enter {
+            animation: fadeUp 0.5s ease forwards;
+        }
+
+        [x-cloak] {
+            display: none !important;
+        }
+
+        .count-badge {
+            margin-left: auto;
+            font-size: 9px;
+            background: rgba(0, 0, 0, 0.04);
+            border-radius: 4px;
+            padding: 2px 6px;
+            color: #52525b;
+            font-weight: 600;
+        }
+
+        .dark .count-badge {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .filter-chip.active .count-badge {
+            background: rgba(212, 175, 55, 0.15);
+            color: #D4AF37;
+        }
+
+        /* Section divider in sidebar */
+        .sidebar-label {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #3f3f46;
+            margin-bottom: 10px;
+            margin-top: 2px;
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            border-radius: 8px;
+            padding: 10px 14px 10px 38px;
+            font-size: 12px;
+            color: inherit;
+            outline: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: border-color 0.2s ease;
+        }
+
+        .dark .search-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .search-input::placeholder {
+            color: #3f3f46;
+        }
+
+        .search-input:focus {
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .layout-btn {
+            padding: 6px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            color: #52525b;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dark .layout-btn {
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .layout-btn:hover,
+        .layout-btn.active {
+            border-color: rgba(212, 175, 55, 0.4);
+            color: #D4AF37;
+            background: rgba(212, 175, 55, 0.06);
+        }
+
+        .sort-select {
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #71717a;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+        }
+
+        .dark .sort-select {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .sort-select:focus {
+            border-color: rgba(212, 175, 55, 0.4);
+            color: white;
+        }
+
+        /* Active filter pills */
+        .active-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(212, 175, 55, 0.06);
+            color: #D4AF37;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body class="bg-zinc-50 dark:bg-obsidian text-zinc-900 dark:text-white overflow-x-hidden transition-colors duration-500"
+    x-data="{ 
+        ...portfolioApp(),
+        mobileMenuOpen: false, 
+        isDark: localStorage.getItem('theme') !== 'light',
+        toggleTheme() {
+            this.isDark = !this.isDark;
+            localStorage.setItem('theme', this.isDark ? 'dark' : 'light');
+            if (this.isDark) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+    }"
+    x-init="init(); $watch('isDark', val => val ? document.documentElement.classList.add('dark') : document.documentElement.classList.remove('dark')); if(isDark) document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark');"
+    :class="isDark ? 'dark' : ''">
+
+    <!-- Lightbox -->
+    <div x-show="lightbox.open" x-cloak class="lightbox-backdrop" @click.self="lightbox.open = false"
+        @keydown.escape.window="lightbox.open = false" x-transition:enter="transition duration-300 ease-out"
+        x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+        x-transition:leave="transition duration-200 ease-in" x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0">
+
+        <button @click="prevLightbox()"
+            class="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:border-gold hover:text-gold transition-all duration-300 z-10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+        </button>
+
+        <div class="flex flex-col items-center gap-6 max-w-5xl w-full">
+            <img :src="lightbox.src" :alt="lightbox.title" class="lightbox-img">
+            <div class="text-center">
+                <p class="text-gold text-xs uppercase tracking-[0.2em] mb-1" x-text="lightbox.category"></p>
+                <h3 class="font-serif text-2xl text-white" x-text="lightbox.title"></h3>
+                <p class="text-zinc-500 text-xs uppercase tracking-widest mt-1" x-text="lightbox.year"></p>
+            </div>
+        </div>
+
+        <button @click="nextLightbox()"
+            class="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:border-gold hover:text-gold transition-all duration-300 z-10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+        </button>
+
+        <button @click="lightbox.open = false"
+            class="absolute top-6 right-6 w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/50 hover:border-gold hover:text-gold transition z-10">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Mobile Filter Drawer -->
+    <div x-show="mobileFilterOpen" x-cloak class="mobile-filter-drawer"
+        x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100" x-transition:leave="transition duration-200"
+        x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+        <div class="mobile-filter-panel" x-transition:enter="transition duration-300 ease-out"
+            x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0"
+            x-transition:leave="transition duration-200" x-transition:leave-start="translate-x-0"
+            x-transition:leave-end="-translate-x-full">
+            <div class="flex justify-between items-center mb-8">
+                <span class="font-bold text-white uppercase tracking-widest text-xs">Filters</span>
+                <button @click="mobileFilterOpen = false" class="text-zinc-500 hover:text-gold transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <!-- Same filter content as sidebar - reused via template -->
+            <div x-html="sidebarHTML()"></div>
+        </div>
+        <div class="flex-1 bg-black/70 backdrop-blur-sm" @click="mobileFilterOpen = false"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav x-data="{ scrolled: false }" @scroll.window="scrolled = (window.pageYOffset > 50)"
+        class="fixed w-full z-50 transition-all duration-500"
+        :class="scrolled ? 'glass-nav py-4' : 'py-8 bg-transparent pb-12'">
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <img src="images/logo.png" alt="Logo" class="w-10 h-10 z-50">
+                <a href="index.php" class="text-2xl text-gold font-extrabold tracking-tighter z-50 relative">
+                    CRYSTAL M<span class="text-zinc-600">.</span>M
+                </a>
+            </div>
+
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center space-x-12">
+                <div class="flex space-x-8 text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300"
+                    :class="scrolled ? 'text-zinc-600 dark:text-zinc-400' : 'text-zinc-900 dark:text-white/90'">
+                    <a href="index.php#about" class="hover:text-gold transition-colors duration-300">About Us</a>
+                    <a href="index.php#services" class="hover:text-gold transition-colors duration-300">Services</a>
+                    <a href="portfolio.html" class="hover:text-gold transition-colors duration-300">Portfolio</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button @click="toggleTheme()" 
+                        class="relative flex items-center w-14 h-7 rounded-full p-1 transition-colors duration-300 focus:outline-none border shadow-inner"
+                        :class="isDark ? 'bg-white/10 border-white/20' : 'bg-black/5 border-black/10'"
+                        aria-label="Toggle Dark Mode">
+                        <!-- Sun -->
+                        <svg class="absolute left-1.5 w-4 h-4 text-amber-500 transition-opacity duration-300" 
+                             :class="isDark ? 'opacity-100' : 'opacity-0'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <!-- Moon -->
+                        <svg class="absolute right-1.5 w-4 h-4 text-gold transition-opacity duration-300"
+                             :class="isDark ? 'opacity-0' : 'opacity-100'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                        <!-- Thumb -->
+                        <span class="relative w-5 h-5 rounded-full shadow-md transform transition-transform duration-300 flex items-center justify-center"
+                              :class="isDark ? 'translate-x-[28px] bg-gold' : 'translate-x-0 bg-white'">
+                        </span>
+                    </button>
+                    <a href="contact.html"
+                        class="px-6 py-2 border border-gold/30 rounded-full text-[11px] font-bold uppercase tracking-widest text-gold hover:bg-gold hover:text-black transition-all duration-300 transform hover:scale-105">
+                        Get in Touch
+                    </a>
+                </div>
+            </div>
+
+            <button @click="mobileMenuOpen = !mobileMenuOpen" aria-label="Toggle mobile menu"
+                :aria-expanded="mobileMenuOpen.toString()"
+                class="lg:hidden z-50 relative w-8 h-8 flex flex-col justify-center items-center gap-1.5 transition-colors duration-300"
+                :class="(scrolled || mobileMenuOpen) ? 'text-zinc-900 dark:text-white' : 'text-zinc-900 dark:text-white'">
+                <span class="block w-6 h-[2px] transition-all duration-300"
+                    :class="mobileMenuOpen ? 'rotate-45 translate-y-2 bg-gold dark:bg-gold' : (scrolled ? 'bg-zinc-900 dark:bg-white' : 'bg-zinc-900 dark:bg-white')"></span>
+                <span class="block w-4 h-[2px] transition-all duration-300 self-end"
+                    :class="mobileMenuOpen ? 'opacity-0' : (scrolled ? 'bg-zinc-900 dark:bg-white' : 'bg-zinc-900 dark:bg-white')"></span>
+                <span class="block w-6 h-[2px] transition-all duration-300"
+                    :class="mobileMenuOpen ? '-rotate-45 -translate-y-2 bg-gold dark:bg-gold' : (scrolled ? 'bg-zinc-900 dark:bg-white' : 'bg-zinc-900 dark:bg-white')"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div x-show="mobileMenuOpen" x-cloak x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 translate-y-[-100%]" x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 translate-y-[-100%]"
+            class="fixed inset-0 bg-white dark:bg-obsidian z-40 flex flex-col justify-center items-center space-y-8 lg:hidden">
+            <a href="index.php#about" @click="mobileMenuOpen = false"
+                class="text-3xl font-serif italic text-zinc-400 hover:text-gold transition">About Us</a>
+            <a href="index.php#services" @click="mobileMenuOpen = false"
+                class="text-3xl font-serif italic text-zinc-400 hover:text-gold transition">Services</a>
+            <a href="portfolio.html" @click="mobileMenuOpen = false"
+                class="text-3xl font-serif italic text-zinc-400 hover:text-gold transition">Portfolio</a>
+
+            <!-- Mobile Theme Toggler -->
+            <div class="flex items-center gap-4">
+                <span class="text-zinc-600 dark:text-zinc-400 font-bold uppercase tracking-widest text-xs"
+                    x-text="isDark ? 'Light Mode' : 'Dark Mode'"></span>
+                <button @click="toggleTheme()" 
+                    class="relative flex items-center w-14 h-7 rounded-full p-1 transition-colors duration-300 focus:outline-none border shadow-inner"
+                    :class="isDark ? 'bg-white/10 border-white/20' : 'bg-black/5 border-black/10'"
+                    aria-label="Toggle Dark Mode">
+                    <!-- Sun -->
+                    <svg class="absolute left-1.5 w-4 h-4 text-amber-500 transition-opacity duration-300" 
+                         :class="isDark ? 'opacity-100' : 'opacity-0'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <!-- Moon -->
+                    <svg class="absolute right-1.5 w-4 h-4 text-gold transition-opacity duration-300"
+                         :class="isDark ? 'opacity-0' : 'opacity-100'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                    <!-- Thumb -->
+                    <span class="relative w-5 h-5 rounded-full shadow-md transform transition-transform duration-300 flex items-center justify-center"
+                          :class="isDark ? 'translate-x-[28px] bg-gold' : 'translate-x-0 bg-white'">
+                    </span>
+                </button>
+            </div>
+            <a href="contact.html"
+                class="mt-8 px-10 py-4 bg-gold text-black rounded-full font-bold uppercase tracking-widest text-sm">Get
+                in Touch</a>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="pt-32 pb-16 px-6 lg:px-10 relative overflow-hidden">
+        <div
+            class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.06)_0%,transparent_60%)]">
+        </div>
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent">
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <a href="index.php"
+                            class="text-zinc-600 hover:text-gold transition text-xs uppercase tracking-widest font-bold">Home</a>
+                        <span class="text-zinc-700">/</span>
+                        <span class="text-gold text-xs uppercase tracking-widest font-bold">Portfolio</span>
+                    </div>
+                    <h1 class="font-serif text-5xl md:text-7xl text-zinc-900 dark:text-white leading-[0.95]">
+                        The <span class="italic gold-text-gradient">Collection</span>
+                    </h1>
+                    <p class="text-zinc-500 mt-4 text-sm max-w-lg leading-relaxed">
+                        Every frame is a testament to craft. Browse our complete archive of cinematic work — from
+                        intimate portraits to grand celebrations.
+                    </p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-zinc-600 text-xs uppercase tracking-widest font-bold">
+                        <span class="text-gold font-bold text-2xl" x-text="filteredItems.length"></span>
+                        &nbsp;works
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="max-w-7xl mx-auto px-4 lg:px-10 pb-32 flex gap-0 lg:gap-8">
+
+        <!-- SIDEBAR -->
+        <aside class="hidden lg:block w-64 xl:w-72 flex-shrink-0">
+            <div class="sticky top-24 sidebar-track rounded-2xl p-6 space-y-8">
+
+                <!-- Search -->
+                <div>
+                    <div class="sidebar-label">Search</div>
+                    <div class="relative">
+                        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" x-model="searchQuery" placeholder="Search works…" class="search-input">
+                    </div>
+                </div>
+
+                <!-- Category -->
+                <div>
+                    <div class="sidebar-label">Category</div>
+                    <div class="space-y-1.5">
+                        <template x-for="cat in categories" :key="cat.id">
+                            <button class="filter-chip" :class="activeCategory === cat.id ? 'active' : ''"
+                                @click="setCategory(cat.id)">
+                                <span class="chip-dot"></span>
+                                <span x-text="cat.label"></span>
+                                <span class="count-badge" x-text="countByCategory(cat.id)"></span>
+                            </button>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Format -->
+                <div>
+                    <div class="sidebar-label">Format</div>
+                    <div class="space-y-1.5">
+                        <template x-for="fmt in formats" :key="fmt.id">
+                            <button class="filter-chip" :class="activeFormat === fmt.id ? 'active' : ''"
+                                @click="setFormat(fmt.id)">
+                                <span class="chip-dot"></span>
+                                <span x-text="fmt.label"></span>
+                                <span class="count-badge" x-text="countByFormat(fmt.id)"></span>
+                            </button>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Clear -->
+                <div x-show="hasActiveFilters()" class="pt-2 border-t border-white/5">
+                    <button @click="clearFilters()"
+                        class="w-full text-center text-xs font-bold uppercase tracking-widest text-zinc-600 hover:text-gold transition py-2">
+                        ✕ Clear All Filters
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 min-w-0">
+
+            <!-- Toolbar -->
+            <div class="flex items-center gap-4 mb-8 flex-wrap">
+
+                <!-- Mobile filter button -->
+                <button @click="mobileFilterOpen = true"
+                    class="lg:hidden flex items-center gap-2 px-4 py-2 border border-white/08 rounded-lg text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-gold hover:border-gold/30 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z" />
+                    </svg>
+                    Filters
+                    <span x-show="hasActiveFilters()" class="w-2 h-2 bg-gold rounded-full"></span>
+                </button>
+
+                <!-- Active filter pills -->
+                <div class="flex flex-wrap gap-2 flex-1">
+                    <template x-if="activeCategory !== 'all'">
+                        <span class="active-pill">
+                            <span x-text="categories.find(c=>c.id===activeCategory)?.label"></span>
+                            <button @click="setCategory('all')" class="opacity-60 hover:opacity-100">✕</button>
+                        </span>
+                    </template>
+                    <template x-if="activeFormat !== 'all'">
+                        <span class="active-pill">
+                            <span x-text="formats.find(f=>f.id===activeFormat)?.label"></span>
+                            <button @click="setFormat('all')" class="opacity-60 hover:opacity-100">✕</button>
+                        </span>
+                    </template>
+                    <template x-if="activeYear !== 'all'">
+                        <span class="active-pill">
+                            <span x-text="activeYear"></span>
+                            <button @click="setYear('all')" class="opacity-60 hover:opacity-100">✕</button>
+                        </span>
+                    </template>
+                    <template x-if="searchQuery.length > 0">
+                        <span class="active-pill">
+                            "<span x-text="searchQuery"></span>"
+                            <button @click="searchQuery = ''" class="opacity-60 hover:opacity-100">✕</button>
+                        </span>
+                    </template>
+                </div>
+
+                <div class="flex items-center gap-3 ml-auto">
+                    <!-- Sort -->
+                    <div class="relative">
+                        <select x-model="sortBy" class="sort-select pr-8">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="alpha">A → Z</option>
+                        </select>
+                        <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-3 h-3 text-zinc-600 pointer-events-none"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+
+                    <!-- Layout toggle -->
+                    <div class="flex gap-1">
+                        <button class="layout-btn" :class="layout === 'masonry' ? 'active' : ''"
+                            @click="layout = 'masonry'" title="Masonry">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+                                <rect x="0" y="0" width="6" height="9" rx="1" />
+                                <rect x="0" y="11" width="6" height="5" rx="1" />
+                                <rect x="8" y="0" width="8" height="5" rx="1" />
+                                <rect x="8" y="7" width="8" height="9" rx="1" />
+                            </svg>
+                        </button>
+                        <button class="layout-btn" :class="layout === 'grid' ? 'active' : ''" @click="layout = 'grid'"
+                            title="Grid">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+                                <rect x="0" y="0" width="7" height="7" rx="1" />
+                                <rect x="9" y="0" width="7" height="7" rx="1" />
+                                <rect x="0" y="9" width="7" height="7" rx="1" />
+                                <rect x="9" y="9" width="7" height="7" rx="1" />
+                            </svg>
+                        </button>
+                        <button class="layout-btn" :class="layout === 'list' ? 'active' : ''" @click="layout = 'list'"
+                            title="List">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div x-show="filteredItems.length === 0" class="py-32 text-center">
+                <div class="text-5xl mb-6 opacity-20">🎞️</div>
+                <h3 class="font-serif text-2xl text-zinc-500 mb-3">No results found</h3>
+                <p class="text-zinc-600 text-sm mb-6">Try adjusting your filters or search term.</p>
+                <button @click="clearFilters()"
+                    class="px-6 py-2 border border-gold/30 rounded-full text-gold text-xs font-bold uppercase tracking-widest hover:bg-gold hover:text-black transition">
+                    Clear Filters
+                </button>
+            </div>
+
+            <!-- MASONRY Layout -->
+            <div x-show="layout === 'masonry' && filteredItems.length > 0"
+                class="columns-1 sm:columns-2 xl:columns-3 gap-5">
+                <template x-for="(item, i) in sortedItems" :key="item.id">
+                    <div class="portfolio-item item-enter"
+                        :style="`animation-delay: ${Math.min(i * 0.05, 0.4)}s; animation-fill-mode: both; opacity: 0;`"
+                        @click="openLightbox(item)">
+                        <img :src="item.src" :alt="item.title" :style="item.tall ? 'height: 480px' : 'height: 300px'"
+                            loading="lazy">
+                        <div class="portfolio-overlay">
+                            <div class="overlay-tag" x-text="item.category"></div>
+                            <div class="overlay-title" x-text="item.title"></div>
+                            <div class="overlay-meta" x-text="item.year + ' · ' + item.format"></div>
+                        </div>
+                        <div class="expand-btn">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                            </svg>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- GRID Layout -->
+            <div x-show="layout === 'grid' && filteredItems.length > 0"
+                class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                <template x-for="(item, i) in sortedItems" :key="item.id">
+                    <div class="portfolio-item item-enter"
+                        :style="`animation-delay: ${Math.min(i * 0.05, 0.4)}s; animation-fill-mode: both; opacity: 0;`"
+                        @click="openLightbox(item)" style="margin-bottom: 0;">
+                        <img :src="item.src" :alt="item.title" style="height: 280px;" loading="lazy">
+                        <div class="portfolio-overlay">
+                            <div class="overlay-tag" x-text="item.category"></div>
+                            <div class="overlay-title" x-text="item.title"></div>
+                            <div class="overlay-meta" x-text="item.year + ' · ' + item.format"></div>
+                        </div>
+                        <div class="expand-btn">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                            </svg>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- LIST Layout -->
+            <div x-show="layout === 'list' && filteredItems.length > 0" class="space-y-3">
+                <template x-for="(item, i) in sortedItems" :key="item.id">
+                    <div class="item-enter flex gap-6 items-center p-4 rounded-2xl border border-white/5 hover:border-gold/20 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-300 cursor-pointer group"
+                        :style="`animation-delay: ${Math.min(i * 0.03, 0.3)}s; animation-fill-mode: both; opacity: 0;`"
+                        @click="openLightbox(item)">
+                        <div class="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
+                            <img :src="item.src" :alt="item.title"
+                                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                loading="lazy">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-gold text-[10px] uppercase tracking-widest font-bold mb-1"
+                                x-text="item.category"></div>
+                            <h3 class="font-serif text-lg text-zinc-900 dark:text-white truncate" x-text="item.title">
+                            </h3>
+                            <div class="text-zinc-600 text-xs uppercase tracking-widest mt-1" x-text="item.format">
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 flex-shrink-0">
+                            <span class="text-zinc-600 text-xs font-bold" x-text="item.year"></span>
+                            <svg class="w-4 h-4 text-zinc-700 group-hover:text-gold transition" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-10 px-6 lg:px-10 text-center">
+        <div
+            class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-zinc-600 uppercase tracking-widest">
+            <p>&copy; 2026 Crystal M.M Studio. All Rights Reserved.</p>
+            <a href="index.php" class="hover:text-gold transition flex items-center gap-2">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+                Back to Home
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        function portfolioApp() {
+            return {
+                mobileFilterOpen: false,
+                searchQuery: '',
+                activeCategory: 'all',
+                activeFormat: 'all',
+                activeYear: 'all',
+                sortBy: 'newest',
+                layout: 'masonry',
+
+                lightbox: {
+                    open: false,
+                    src: '',
+                    title: '',
+                    category: '',
+                    year: '',
+                    currentIndex: 0
+                },
+
+                categories: [
+                    { id: 'all', label: 'All Categories' },
+                    { id: 'Wedding', label: 'Wedding' },
+                    { id: 'Portrait', label: 'Portrait' },
+                    { id: 'Event', label: 'Event' },
+                    { id: 'Commercial', label: 'Commercial' },
+                    { id: 'Aerial', label: 'Aerial & Drone' },
+                    { id: 'Studio', label: 'Studio' },
+                ],
+
+                formats: [
+                    { id: 'all', label: 'All Formats' },
+                    { id: 'Photography', label: 'Photography' },
+                    { id: 'Videography', label: 'Videography' },
+                    { id: 'Aerial', label: 'Aerial' },
+                ],
+
+                items: [
+                    { id: 1, title: 'Ethereal Beauty', category: 'Portrait', format: 'Photography', year: '2026', src: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800', tall: true },
+                    { id: 2, title: 'Royal Family Union', category: 'Event', format: 'Photography', year: '2025', src: 'images/slides/slide3.jpg', tall: false },
+                    { id: 3, title: 'The Gold Birthday', category: 'Event', format: 'Photography', year: '2025', src: 'images/brithday.jpg', tall: true },
+                    { id: 4, title: 'Opening Ceremony', category: 'Event', format: 'Videography', year: '2024', src: 'images/slides/slide1.jpg', tall: false },
+                    { id: 5, title: 'Behind the Lens', category: 'Studio', format: 'Photography', year: '2026', src: 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&q=80&w=800', tall: false },
+                    { id: 6, title: 'Sunset Vows', category: 'Wedding', format: 'Photography', year: '2026', src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=800', tall: true },
+                    { id: 7, title: 'Executive Presence', category: 'Commercial', format: 'Photography', year: '2025', src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800', tall: false },
+                    { id: 8, title: 'Aerial Kumasi', category: 'Aerial', format: 'Aerial', year: '2025', src: 'https://images.unsplash.com/photo-1473091534298-04dcbce3278c?auto=format&fit=crop&q=80&w=800', tall: false },
+                    { id: 9, title: 'Bridal Glow', category: 'Wedding', format: 'Photography', year: '2024', src: 'https://images.unsplash.com/photo-1592861956120-e524fc739696?auto=format&fit=crop&q=80&w=800', tall: true },
+                    { id: 10, title: 'Corporate Summit', category: 'Commercial', format: 'Videography', year: '2024', src: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=800', tall: false },
+                    { id: 11, title: 'Golden Hour Portrait', category: 'Portrait', format: 'Photography', year: '2026', src: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=800', tall: false },
+                    { id: 12, title: 'Kente & Grace', category: 'Event', format: 'Photography', year: '2023', src: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=800', tall: true },
+                    { id: 13, title: 'Skyline Above Accra', category: 'Aerial', format: 'Aerial', year: '2024', src: 'https://images.unsplash.com/photo-1460472178825-e5240623afd5?auto=format&fit=crop&q=80&w=800', tall: false },
+                    { id: 14, title: 'Brand Film — NovaTech', category: 'Commercial', format: 'Videography', year: '2026', src: 'https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?auto=format&fit=crop&q=80&w=800', tall: false },
+                    { id: 15, title: 'The First Dance', category: 'Wedding', format: 'Videography', year: '2025', src: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&q=80&w=800', tall: true },
+                    { id: 16, title: 'Studio Majesty', category: 'Studio', format: 'Photography', year: '2023', src: 'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&q=80&w=800', tall: false },
+                    { id: 17, title: 'Outdoor Elegance', category: 'Portrait', format: 'Photography', year: '2024', src: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&q=80&w=800', tall: false },
+                    { id: 18, title: 'Festival of Lights', category: 'Event', format: 'Photography', year: '2023', src: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&q=80&w=800', tall: true },
+                ],
+
+                get filteredItems() {
+                    return this.items.filter(item => {
+                        const matchCat = this.activeCategory === 'all' || item.category === this.activeCategory;
+                        const matchFmt = this.activeFormat === 'all' || item.format === this.activeFormat;
+                        const matchYr = this.activeYear === 'all' || item.year === this.activeYear;
+                        const matchQ = this.searchQuery.trim() === '' ||
+                            item.title.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
+                            item.category.toLowerCase().includes(this.searchQuery.toLowerCase());
+                        return matchCat && matchFmt && matchYr && matchQ;
+                    });
+                },
+
+                get sortedItems() {
+                    const arr = [...this.filteredItems];
+                    if (this.sortBy === 'newest') return arr.sort((a, b) => b.year - a.year || b.id - a.id);
+                    if (this.sortBy === 'oldest') return arr.sort((a, b) => a.year - b.year || a.id - b.id);
+                    if (this.sortBy === 'alpha') return arr.sort((a, b) => a.title.localeCompare(b.title));
+                    return arr;
+                },
+
+                countByCategory(catId) {
+                    if (catId === 'all') return this.items.length;
+                    return this.items.filter(i => i.category === catId).length;
+                },
+
+                countByFormat(fmtId) {
+                    if (fmtId === 'all') return this.items.length;
+                    return this.items.filter(i => i.format === fmtId).length;
+                },
+
+                setCategory(id) { this.activeCategory = id; },
+                setFormat(id) { this.activeFormat = id; },
+                setYear(yr) { this.activeYear = yr; },
+
+                hasActiveFilters() {
+                    return this.activeCategory !== 'all' || this.activeFormat !== 'all' || this.activeYear !== 'all' || this.searchQuery !== '';
+                },
+
+                clearFilters() {
+                    this.activeCategory = 'all';
+                    this.activeFormat = 'all';
+                    this.activeYear = 'all';
+                    this.searchQuery = '';
+                },
+
+                openLightbox(item) {
+                    const idx = this.sortedItems.findIndex(i => i.id === item.id);
+                    this.lightbox = {
+                        open: true,
+                        src: item.src,
+                        title: item.title,
+                        category: item.category,
+                        year: item.year,
+                        format: item.format,
+                        currentIndex: idx
+                    };
+                },
+
+                prevLightbox() {
+                    const items = this.sortedItems;
+                    const newIdx = (this.lightbox.currentIndex - 1 + items.length) % items.length;
+                    const item = items[newIdx];
+                    this.lightbox = { ...this.lightbox, src: item.src, title: item.title, category: item.category, year: item.year, format: item.format, currentIndex: newIdx };
+                },
+
+                nextLightbox() {
+                    const items = this.sortedItems;
+                    const newIdx = (this.lightbox.currentIndex + 1) % items.length;
+                    const item = items[newIdx];
+                    this.lightbox = { ...this.lightbox, src: item.src, title: item.title, category: item.category, year: item.year, format: item.format, currentIndex: newIdx };
+                },
+
+                // For mobile drawer (renders same sidebar content)
+                sidebarHTML() { return ''; },
+
+                init() {
+                    // Initialization logic (if any)
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
