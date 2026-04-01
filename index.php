@@ -250,7 +250,7 @@
             <!-- Logo -->
             <div class="flex items-center gap-2">
                 <img src="images/logo.png" alt="Logo" class="w-10 h-10 z-50">
-                <a href="index.html" class="text-2xl text-gold font-extrabold tracking-tighter z-50 relative">
+                <a href="index.php" class="text-2xl text-gold font-extrabold tracking-tighter z-50 relative">
                     CRYSTAL M<span class="text-zinc-600">.</span>M
                 </a>
             </div>
@@ -260,8 +260,8 @@
             <div class="hidden lg:flex items-center space-x-12">
                 <div class="flex space-x-8 text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300"
                     :class="scrolled ? 'text-zinc-600 dark:text-zinc-400' : 'text-white/90'">
-                    <a href="index.html#about" class="hover:text-gold transition-colors duration-300">About Us</a>
-                    <a href="index.html#services" class="hover:text-gold transition-colors duration-300">Services</a>
+                    <a href="#about" class="hover:text-gold transition-colors duration-300">About Us</a>
+                    <a href="#services" class="hover:text-gold transition-colors duration-300">Services</a>
                     <a href="#portfolio" class="hover:text-gold transition-colors duration-300">Portfolio</a>
                 </div>
                 <div class="flex items-center gap-4">
@@ -315,9 +315,9 @@
             x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100 translate-y-0"
             x-transition:leave-end="opacity-0 translate-y-[-100%]"
             class="fixed inset-0 bg-white dark:bg-obsidian z-40 flex flex-col justify-center items-center space-y-8 lg:hidden">
-            <a href="index.html#about" @click="mobileMenuOpen = false"
+            <a href="#about" @click="mobileMenuOpen = false"
                 class="text-3xl font-serif italic text-zinc-400 hover:text-gold transition">About Us</a>
-            <a href="index.html#services" @click="mobileMenuOpen = false"
+            <a href="#services" @click="mobileMenuOpen = false"
                 class="text-3xl font-serif italic text-zinc-400 hover:text-gold transition">Services</a>
             <a href="portfolio.html" @click="mobileMenuOpen = false"
                 class="text-3xl font-serif italic text-zinc-400 hover:text-gold transition">Portfolio</a>
