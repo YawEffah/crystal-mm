@@ -265,23 +265,28 @@
                     <a href="#portfolio" class="hover:text-gold transition-colors duration-300">Portfolio</a>
                 </div>
                 <div class="flex items-center gap-4">
-                    <button @click="toggleTheme()" 
+                    <button @click="toggleTheme()"
                         class="relative flex items-center w-14 h-7 rounded-full p-1 transition-colors duration-300 focus:outline-none border shadow-inner"
                         :class="isDark ? 'bg-white/10 border-white/20' : 'bg-black/5 border-black/10'"
                         aria-label="Toggle Dark Mode">
                         <!-- Sun -->
-                        <svg class="absolute left-1.5 w-4 h-4 text-amber-500 transition-opacity duration-300" 
-                             :class="isDark ? 'opacity-100' : 'opacity-0'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        <svg class="absolute left-1.5 w-4 h-4 text-amber-500 transition-opacity duration-300"
+                            :class="isDark ? 'opacity-100' : 'opacity-0'" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                         </svg>
                         <!-- Moon -->
                         <svg class="absolute right-1.5 w-4 h-4 text-gold transition-opacity duration-300"
-                             :class="isDark ? 'opacity-0' : 'opacity-100'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                            :class="isDark ? 'opacity-0' : 'opacity-100'" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                         </svg>
                         <!-- Thumb -->
-                        <span class="relative w-5 h-5 rounded-full shadow-md transform transition-transform duration-300 flex items-center justify-center"
-                              :class="isDark ? 'translate-x-[28px] bg-gold' : 'translate-x-0 bg-white'">
+                        <span
+                            class="relative w-5 h-5 rounded-full shadow-md transform transition-transform duration-300 flex items-center justify-center"
+                            :class="isDark ? 'translate-x-[28px] bg-gold' : 'translate-x-0 bg-white'">
                         </span>
                     </button>
                     <a href="contact.html"
@@ -321,23 +326,28 @@
             <div class="flex items-center gap-4">
                 <span class="text-zinc-600 dark:text-zinc-400 font-bold uppercase tracking-widest text-xs"
                     x-text="isDark ? 'Light Mode' : 'Dark Mode'"></span>
-                <button @click="toggleTheme()" 
+                <button @click="toggleTheme()"
                     class="relative flex items-center w-14 h-7 rounded-full p-1 transition-colors duration-300 focus:outline-none border shadow-inner"
                     :class="isDark ? 'bg-white/10 border-white/20' : 'bg-black/5 border-black/10'"
                     aria-label="Toggle Dark Mode">
                     <!-- Sun -->
-                    <svg class="absolute left-1.5 w-4 h-4 text-amber-500 transition-opacity duration-300" 
-                         :class="isDark ? 'opacity-100' : 'opacity-0'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    <svg class="absolute left-1.5 w-4 h-4 text-amber-500 transition-opacity duration-300"
+                        :class="isDark ? 'opacity-100' : 'opacity-0'" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
                     <!-- Moon -->
                     <svg class="absolute right-1.5 w-4 h-4 text-gold transition-opacity duration-300"
-                         :class="isDark ? 'opacity-0' : 'opacity-100'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        :class="isDark ? 'opacity-0' : 'opacity-100'" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                     </svg>
                     <!-- Thumb -->
-                    <span class="relative w-5 h-5 rounded-full shadow-md transform transition-transform duration-300 flex items-center justify-center"
-                          :class="isDark ? 'translate-x-[28px] bg-gold' : 'translate-x-0 bg-white'">
+                    <span
+                        class="relative w-5 h-5 rounded-full shadow-md transform transition-transform duration-300 flex items-center justify-center"
+                        :class="isDark ? 'translate-x-[28px] bg-gold' : 'translate-x-0 bg-white'">
                     </span>
                 </button>
             </div>
@@ -530,9 +540,11 @@
                             <?php echo htmlspecialchars($service['icon']); ?>
                         </div>
                         <h3 class="text-xl font-bold mb-4 font-serif text-zinc-900 dark:text-white">
-                            <?php echo htmlspecialchars($service['title']); ?></h3>
+                            <?php echo htmlspecialchars($service['title']); ?>
+                        </h3>
                         <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mb-8">
-                            <?php echo htmlspecialchars($service['description']); ?></p>
+                            <?php echo htmlspecialchars($service['description']); ?>
+                        </p>
                         <ul class="text-xs text-zinc-500 dark:text-zinc-500 space-y-2 mb-8 uppercase tracking-widest">
                             <?php foreach ($features as $feature): ?>
                                 <li>• <?php echo htmlspecialchars(trim($feature)); ?></li>
@@ -541,7 +553,7 @@
                         <div
                             class="flex items-center justify-between pt-6 border-t <?php echo $isMiddle ? 'border-gold/20' : 'border-zinc-200 dark:border-white/5'; ?>">
                             <span class="text-gold font-bold"><?php echo htmlspecialchars($service['price']); ?></span>
-                             <a href="booking.php?service_id=<?php echo $service['id']; ?>"
+                            <a href="booking.php?service_id=<?php echo $service['id']; ?>"
                                 class="<?php echo $isMiddle ? 'bg-gold-gradient text-black border border-gold/50 shadow-[0_0_15px_rgba(212,175,55,0.3)] transform hover:scale-105' : 'bg-zinc-100 dark:bg-white/5 hover:bg-gold hover:text-black border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white'; ?> px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300">Book
                                 Now</a>
                         </div>
@@ -606,7 +618,7 @@
             </div>
             <!-- Item 4 -->
             <div class="break-inside-avoid relative group overflow-hidden rounded-2xl cursor-pointer">
-                <img src="images/slides/slide11.jpg" loading="lazy"
+                <img src="images/slides/slide.jpg" loading="lazy"
                     class="w-full object-cover group-hover:scale-110 transition duration-700" alt="Event Photography">
                 <div
                     class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-8">
